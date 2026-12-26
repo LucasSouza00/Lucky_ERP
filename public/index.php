@@ -1,7 +1,26 @@
 <?php
+session_start();
+require_once dirname(__DIR__) . '/src/config/loader.php';
 
-echo "<h1>Meu primeiro projeto com Docker!</h1>";
+define('SRC', __DIR__ . '/../src');
 
-echo "<p>PHP: " . PHP_VERSION . "</p>";
+$uri = parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH);
+$metodo = $_SERVER['REQUEST_METHOD'];
 
-echo "<p>Ambiente funcionando corretamente!</p>";
+$rotas = [
+    'GET /'          => 'login.php',
+    'GET /login'     => 'login.php',
+    'POST /login'    => 'login.php',
+    'GET /cadastro'  => 'cadastro.php',
+    'POST /cadastro' => 'cadastro.php',
+    'GET /principal' => 'principal.php'
+];
+
+$rota = "$metodo $uri";
+
+if (!isset($rotas[$rota])) {
+    http_response_code(404);
+    exit('Página não encontrada');
+}
+
+require SRC . '/controllers/' . $rotas[$rota];
