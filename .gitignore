@@ -1,2 +1,13 @@
-env.ini
-docker-compose.yml
+# Configurações e informações sensíveis
+.env
+.env.*
+!.env.example
+
+# Dependências
+/vendor/
+/node_modules/
+
+# Arquivos temporários
+*.log
+*.tmp
+*.cache
