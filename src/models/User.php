@@ -38,4 +38,55 @@ class User {
     public function getImagem() : string {
         return $this->imagem;
     }
+
+    public function registerDB (User $user) {
+        $conn = Database::conexao();
+
+        $sql = "INSERT INTO usuarios (nome, email, senha, nascimento, imagem) 
+                VALUES (?, ?, ?, ?, ?)";
+
+        $nome = $user->getNome();
+        $email = $user->getEmail();
+        $senha = $user->getSenha();  
+        $nascimento = $user->getNascimento();  
+        $imagem = $user->getImagem();  
+
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("sssss", $nome, $email, $senha, $nascimento, $imagem); 
+
+        $resultado = $stmt->execute();
+
+        if ($resultado) {
+            $id = $conn->insert_id;
+             $_SESSION['usuario'] = $id;
+        }
+        
+        $stmt->close();
+        $conn->close();
+
+        return $resultado;
+    }
+
+    public static function checkLogin(string $email, string $senha) : bool {
+        $conn = Database::conexao();
+
+        $sql = "SELECT email, senha FROM usuarios WHERE email = ?";
+        $stmt = $conn->prepare($sql);
+        $stmt->bind_param("s", $email);
+        $stmt->execute();
+
+        $resultado = $stmt->get_result();
+
+        if($resultado->num_rows > 0) {
+            $user = $resultado->fetch_assoc();
+            $_SESSION['usuario'] = $user['id'];
+
+            return password_verify($senha, $user['senha']);    
+        } else {
+            return false;
+        }
+
+        $stmt->close();
+        $conn->close();
+    }
 }

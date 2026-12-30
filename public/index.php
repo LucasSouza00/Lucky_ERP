@@ -1,6 +1,7 @@
 <?php
 session_start();
 require_once dirname(__DIR__) . '/src/config/loader.php';
+require_once dirname(__DIR__) . '/src/views/produtos.php';
 
 define('SRC', __DIR__ . '/../src');
 
@@ -13,7 +14,9 @@ $rotas = [
     'POST /login'    => 'login.php',
     'GET /cadastro'  => 'cadastro.php',
     'POST /cadastro' => 'cadastro.php',
-    'GET /principal' => 'principal.php'
+    'GET /principal' => 'principal.php', 
+    'GET /produtos' => 'produtos.php', 
+    'GET /cadastro-produto' => 'produtos.php'
 ];
 
 $rota = "$metodo $uri";
@@ -23,4 +26,4 @@ if (!isset($rotas[$rota])) {
     exit('Página não encontrada');
 }
 
-require SRC . '/controllers/' . $rotas[$rota];
+require SRC . '/controllers/' . $rotas[$rota]; 

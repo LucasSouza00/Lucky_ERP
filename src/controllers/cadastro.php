@@ -11,9 +11,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         $url_img
     );
 
-    $repository = new UserRepository();
-
-    if($repository->registerDB($user)) {
+    if(User::registerDB($user)) {
         header('Location: /principal');
         exit;
     }
